@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staylora - منسقك الذكي</title>
+  <meta name="description" content="منسقك الشخصي للأزياء والخزانة، للنساء والرجال والأطفال.">
+  <meta name="theme-color" content="#ddd7df">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Staylora">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/staylora.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/staylora.svg">
+  <style>
+    :root{--bg:#f6f3ee;--surface:#fffefa;--ink:#1d1b18;--muted:#777168;--line:#e8e2d8;--accent:#d4ff54;--brown:#2d2924;--shadow:0 14px 40px rgba(61,54,43,.08)}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+    button,input,select{font:inherit} button{cursor:pointer}
+    .app{min-height:100vh;display:grid;grid-template-columns:230px 1fr}
+    .sidebar{position:sticky;top:0;height:100vh;padding:28px 20px;background:var(--brown);color:white;display:flex;flex-direction:column}
+    .brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800}.brand-mark{width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--brown);display:grid;place-items:center;font-size:18px;transform:rotate(-8deg)}
+    nav{margin-top:42px;display:grid;gap:8px}.nav-btn{border:0;background:transparent;color:#cfcac2;min-height:48px;border-radius:12px;display:flex;align-items:center;gap:12px;padding:0 14px;text-align:start}.nav-btn.active{background:#fff;color:var(--brown);font-weight:700}.nav-icon{width:20px;text-align:center}
+    .sidebar-bottom{margin-top:auto;display:grid;gap:12px}.lang-btn{border:1px solid rgba(255,255,255,.18);color:white;background:transparent;border-radius:10px;padding:10px;width:100%}.profile-mini{display:flex;align-items:center;gap:10px}.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f6d1b7,#a86e50);border:2px solid rgba(255,255,255,.5)}
+    main{min-width:0;padding:28px 34px 42px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.topbar h1{margin:0;font-size:28px}.top-actions{display:flex;gap:10px}
+    .icon-btn,.primary-btn,.secondary-btn{border:0;border-radius:12px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px}.icon-btn{width:44px;background:white;border:1px solid var(--line)}.primary-btn{background:var(--accent);color:var(--brown);font-weight:800}.secondary-btn{background:white;border:1px solid var(--line);color:var(--ink)}
+    .page{display:none}.page.active{display:block}.grid-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.75fr);gap:22px}.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+    .hero{min-height:220px;padding:28px;overflow:hidden;position:relative;background:linear-gradient(135deg,#ebe6d7 0%,#d9d2ef 100%)}.hero-copy{max-width:58%;position:relative;z-index:2}.eyebrow{color:#7b7468;font-weight:700;font-size:13px}.hero h2{font-size:32px;line-height:1.25;margin:10px 0 14px}.hero p{color:#686157;margin:0 0 18px;line-height:1.7}
+    .hero-art{position:absolute;width:260px;height:220px;left:-5px;bottom:-38px;transform:rotate(-6deg)}.shirt{position:absolute;left:55px;bottom:10px;width:150px;height:155px;background:#f7f4ec;border-radius:64px 64px 18px 18px;border:3px solid #dad4c8;box-shadow:0 18px 25px rgba(51,45,36,.14)}.shirt:before{content:"";position:absolute;width:55px;height:38px;border:3px solid #dad4c8;border-top:0;border-radius:0 0 30px 30px;left:45px;top:-3px;background:#ebe6d7}.shirt:after{content:"";position:absolute;width:28px;height:110px;border-radius:20px;background:var(--accent);left:61px;top:42px}
+    .quick{margin-top:22px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px}.section-head h3{margin:0;font-size:18px}.text-btn{border:0;background:transparent;color:#777168}
+    .upload-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.upload-card{min-height:116px;border:1px dashed #cfc7b9;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted)}.upload-card.filled{border-style:solid;background-size:cover;background-position:center;color:white;text-shadow:0 1px 5px #000}.upload-card input{display:none}.upload-icon{width:38px;height:38px;border-radius:50%;background:#f1ede5;display:grid;place-items:center;color:var(--ink)}
+    .right-col{display:grid;gap:22px;align-content:start}.mood-card,.skin-card{padding:20px}.mood-options{display:flex;gap:8px;margin-top:14px}.mood{flex:1;border:1px solid var(--line);background:white;border-radius:12px;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.mood.active{border:2px solid var(--ink);background:#f4f1e8}.mood .emoji{font-size:22px}.skin-list{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.skin{aspect-ratio:1;border:3px solid white;outline:1px solid var(--line);border-radius:50%}.skin.active{outline:3px solid var(--ink)}
+    .outfits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.outfit-card{overflow:hidden}.outfit-look{height:245px;position:relative;background:#ece8df;display:flex;align-items:end;justify-content:center}.outfit-look.alt{background:#e4dfd1}.outfit-look.third{background:#ddd7ed}.outfit-info{padding:14px}.outfit-info h4{margin:0 0 5px}.outfit-info p{margin:0;color:var(--muted);font-size:13px}
+    .garment-top{position:absolute;bottom:74px;width:118px;height:112px;border-radius:48px 48px 12px 12px;background:var(--look-color,#fff);z-index:2}.garment-pants{position:absolute;bottom:15px;width:125px;height:80px;clip-path:polygon(18% 0,82% 0,100% 100%,57% 100%,50% 38%,43% 100%,0 100%);background:var(--pant-color,#aeb3a5)}.look-colors{display:flex;gap:5px;margin-top:10px}.look-colors i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
+    .wardrobe-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.item-card{padding:8px}.item-photo{height:180px;border-radius:13px;background:#eeeae1;display:grid;place-items:center;font-size:42px}.item-card h4{margin:10px 4px 4px;font-size:14px}.item-card p{margin:0 4px 8px;color:var(--muted);font-size:12px}.filters{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:white;border-radius:999px;padding:8px 13px}.filter.active{background:var(--brown);color:white}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}.stat{padding:20px}.stat strong{display:block;font-size:30px;margin-top:8px}.chart{height:280px;padding:20px;display:flex;align-items:end;gap:14px}.bar-wrap{flex:1;height:220px;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px}.bar{width:100%;max-width:48px;background:var(--accent);border-radius:8px 8px 2px 2px;min-height:20px}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(29,27,24,.45);z-index:20;display:none;align-items:center;justify-content:center;padding:20px}.modal-backdrop.open{display:flex}.modal{width:min(520px,100%);background:white;border-radius:20px;padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0}.close-btn{border:0;background:#f1eee7;width:36px;height:36px;border-radius:50%}.camera-box{margin-top:16px;height:300px;border-radius:14px;background:#e9e5dc;display:grid;place-items:center;overflow:hidden}.camera-box video,.camera-box img{width:100%;height:100%;object-fit:cover}.camera-actions{display:flex;gap:10px;margin-top:14px}.camera-actions button{flex:1}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,100px);background:var(--brown);color:white;padding:12px 18px;border-radius:12px;z-index:40;transition:.25s}.toast.show{transform:translate(-50%,0)}
+    @media(max-width:980px){.app{grid-template-columns:78px 1fr}.sidebar{padding:24px 14px;align-items:center}.brand span:last-child,.nav-btn span:last-child,.profile-mini div,.lang-btn{display:none}.nav-btn{width:50px;justify-content:center;padding:0}nav{width:100%}.sidebar-bottom{width:100%;align-items:center}.grid-main{grid-template-columns:1fr}.right-col{grid-template-columns:1fr 1fr}.wardrobe-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:680px){body{padding-bottom:70px}.app{display:block}.sidebar{position:fixed;z-index:10;height:68px;width:100%;bottom:0;top:auto;left:0;flex-direction:row;padding:8px 10px;background:rgba(45,41,36,.96)}.brand,.sidebar-bottom{display:none}nav{margin:0;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.nav-btn{width:auto;min-height:52px;flex-direction:column;gap:2px;font-size:10px}.nav-btn span:last-child{display:block}main{padding:18px 14px 30px}.topbar h1{font-size:22px}.hero{min-height:260px;padding:22px}.hero-copy{max-width:100%}.hero h2{font-size:25px}.hero-art{opacity:.28;right:-70px;left:auto}.right-col{grid-template-columns:1fr}.upload-strip{grid-template-columns:1fr}.upload-card{min-height:92px}.outfits{grid-template-columns:1fr}.outfit-look{height:220px}.wardrobe-grid{grid-template-columns:repeat(2,1fr)}.item-photo{height:150px}.stats-grid{grid-template-columns:1fr}}
+    @media print{.sidebar,.top-actions,.modal-backdrop,.toast{display:none!important}.app{display:block}main{padding:20px}.page{display:none!important}#dashboardPage{display:block!important}.card{box-shadow:none;break-inside:avoid}}
+    .gender-modal{width:min(700px,100%);text-align:center}.gender-options{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}.gender-option{min-height:170px;border:2px solid var(--line);border-radius:18px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.gender-option:hover,.gender-option.selected{border-color:var(--ink);background:#f6f3ee}.gender-option .gender-icon{font-size:58px}.gender-modal h2{margin:8px 0 4px}.gender-modal p{margin:0;color:var(--muted)}.gender-modal-actions{display:flex;justify-content:center;margin-top:18px}.gender-modal-actions button{width:220px}.wardrobe-tools{display:flex;justify-content:space-between;gap:10px;margin-bottom:16px}.season-tools{display:flex;gap:8px}.season-filter{border:1px solid var(--line);background:white;border-radius:999px;padding:8px 13px}.season-filter.active{background:var(--accent);color:var(--brown);border-color:var(--accent);font-weight:700}.gender-switch{border:1px solid var(--line);background:white;border-radius:999px;padding:8px 13px}
+    :root{--accent:#d4ff54;--pink:#ff91b8;--blue:#75a7ff;--orange:#ffb45e;--purple:#b79aff}
+    body{background:linear-gradient(135deg,#f8f5ef 0%,#f4effa 48%,#edf7ef 100%)}
+    .sidebar{background:linear-gradient(180deg,#302d28 0%,#26242a 65%,#302d28 100%)}
+    .brand-mark{box-shadow:0 8px 20px rgba(212,255,84,.28)}
+    .nav-btn.active{background:linear-gradient(135deg,#fff 0%,#efffb9 100%)}
+    .primary-btn{background:linear-gradient(135deg,#dcff67 0%,#8de39a 100%);box-shadow:0 8px 18px rgba(145,211,99,.18)}
+    .icon-btn{background:linear-gradient(135deg,#fff 0%,#f2f0ff 100%)}
+    .hero{background:linear-gradient(135deg,#ffe4a8 0%,#ffc4d7 48%,#bcdcff 100%)}
+    .hero h2{color:#34251f}.hero p{color:#654f56}
+    .hero-art{filter:saturate(1.15)}
+    .shirt:after{background:linear-gradient(180deg,#baff4d,#54c9d7)}
+    .upload-card:nth-child(1){background:linear-gradient(135deg,#fff 0%,#fff0bd 100%)}
+    .upload-card:nth-child(2){background:linear-gradient(135deg,#fff 0%,#d8ebff 100%)}
+    .upload-card:nth-child(3){background:linear-gradient(135deg,#fff 0%,#f2ddff 100%)}
+    .upload-icon{background:linear-gradient(135deg,#ffcf69,#ff91b8);color:#4a3540}
+    .mood[data-mood="calm"]{background:linear-gradient(135deg,#eef4ff,#d7e7ff)}
+    .mood[data-mood="confident"]{background:linear-gradient(135deg,#fff1de,#ffd19a)}
+    .mood[data-mood="happy"]{background:linear-gradient(135deg,#fffbd9,#ffe875)}
+    .mood.active{border-color:#6c5bd3;background:linear-gradient(135deg,#f7f4ff,#ddd5ff);box-shadow:0 8px 18px rgba(108,91,211,.12)}
+    .skin-card{background:linear-gradient(135deg,#fffefa,#fff3ef)}
+    .card{transition:transform .18s ease,box-shadow .18s ease}.card:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(61,54,43,.12)}
+    .item-card:nth-child(6n+1) .item-photo{background:linear-gradient(135deg,#ffd8a8,#ff91b8)!important}
+    .item-card:nth-child(6n+2) .item-photo{background:linear-gradient(135deg,#bde9ff,#75a7ff)!important}
+    .item-card:nth-child(6n+3) .item-photo{background:linear-gradient(135deg,#dcffc9,#74d69a)!important}
+    .item-card:nth-child(6n+4) .item-photo{background:linear-gradient(135deg,#efe0ff,#b79aff)!important}
+    .item-card:nth-child(6n+5) .item-photo{background:linear-gradient(135deg,#fff0a8,#ffbd66)!important}
+    .item-card:nth-child(6n) .item-photo{background:linear-gradient(135deg,#ffd0dd,#f68ba9)!important}
+    .filter.active{background:linear-gradient(135deg,#2d2924,#5b4e75)}
+    .season-filter.active{background:linear-gradient(135deg,#d4ff54,#75e7a2)}
+    .gender-option.selected{background:linear-gradient(135deg,#fff5bd,#d7efff);border-color:#6c5bd3}
+    .gender-option:first-child .gender-icon{color:#df5b92}.gender-option:last-child .gender-icon{color:#4f7fc8}
+    .outfit-look{background:linear-gradient(135deg,#ffe2a6,#f6c3d7)}.outfit-look.alt{background:linear-gradient(135deg,#bce0ff,#d5c8ff)}.outfit-look.third{background:linear-gradient(135deg,#c8f2aa,#b8dcff)}
+    .bar-wrap:nth-child(7n+1) .bar{background:linear-gradient(180deg,#ff91b8,#ff6e9d)}
+    .bar-wrap:nth-child(7n+2) .bar{background:linear-gradient(180deg,#75a7ff,#5a78d8)}
+    .bar-wrap:nth-child(7n+3) .bar{background:linear-gradient(180deg,#7edda3,#43b979)}
+    .bar-wrap:nth-child(7n+4) .bar{background:linear-gradient(180deg,#ffd268,#f3a84a)}
+    .bar-wrap:nth-child(7n+5) .bar{background:linear-gradient(180deg,#b79aff,#8768d5)}
+    .bar-wrap:nth-child(7n+6) .bar{background:linear-gradient(180deg,#68d8d2,#3faead)}
+    .bar-wrap:nth-child(7n) .bar{background:linear-gradient(180deg,#d4ff54,#97d63e)}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 10% 10%,rgba(255,145,184,.22),transparent 24%),radial-gradient(circle at 82% 18%,rgba(117,167,255,.22),transparent 22%),radial-gradient(circle at 72% 82%,rgba(212,255,84,.18),transparent 22%)}
+    .sidebar{box-shadow:10px 0 30px rgba(58,45,67,.12)}
+    .hero{box-shadow:0 18px 45px rgba(232,126,172,.18);border:1px solid rgba(255,255,255,.85)}
+    .hero h2{font-size:34px;text-shadow:0 1px rgba(255,255,255,.65)}
+    .primary-btn{color:#23301c;text-shadow:0 1px rgba(255,255,255,.45);letter-spacing:.1px}
+    .mood-card{background:linear-gradient(135deg,#fff 0%,#eff6ff 100%)}
+    .item-card{position:relative;border:1px solid rgba(255,255,255,.9);overflow:hidden}
+    .item-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.26),transparent 45%,rgba(255,255,255,.12))}
+    .item-photo{height:210px;overflow:hidden;padding:0;position:relative}
+    .item-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.12) contrast(1.03)}
+    .item-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(28,24,30,.24))}
+    .item-card h4{font-size:15px}.item-card p{font-weight:600;color:#75657c}
+    .wardrobe-tools{background:rgba(255,255,255,.55);padding:12px;border-radius:16px;border:1px solid rgba(255,255,255,.85)}
+    .gender-modal{background:linear-gradient(135deg,#fffef9,#f8efff)}
+    .gender-option{box-shadow:0 12px 28px rgba(84,64,120,.08)}
+    .camera-box{background:linear-gradient(135deg,#cfe3ff,#ffd6e5,#dff3b4)}
+    :root{--bg:#f4f1eb;--surface:#fffdf8;--accent:#d8df7e;--line:#ded8cd;--muted:#777269}
+    body{background:linear-gradient(135deg,#f6f3ec 0%,#ede9e1 100%)}
+    body:before{display:none}
+    .sidebar{background:#302d29;box-shadow:4px 0 18px rgba(48,45,41,.08)}
+    .brand-mark{box-shadow:none;background:#d9df91}
+    .hero{background:linear-gradient(135deg,#eee8dc 0%,#ded9ef 100%);box-shadow:0 10px 28px rgba(70,62,48,.06);border:1px solid #e5dfd3}
+    .hero h2{color:#25221e;text-shadow:none}
+    .hero p{color:#686258}
+    .primary-btn{background:#d8df7e;box-shadow:none;color:#2e2b26;text-shadow:none}
+    .card{box-shadow:0 8px 22px rgba(70,62,48,.06)}
+    .card:hover{transform:none;box-shadow:0 12px 28px rgba(70,62,48,.10)}
+    .mood-card{background:#fffdfa}.skin-card{background:#fffdfa}
+    .mood[data-mood="calm"],.mood[data-mood="confident"],.mood[data-mood="happy"]{background:#fffdfa}
+    .mood.active{border-color:#6d685f;background:#f1eee5;box-shadow:none}
+    .upload-card:nth-child(1),.upload-card:nth-child(2),.upload-card:nth-child(3){background:#fffdfa}
+    .upload-icon{background:#ece7dc;color:#4a463f}
+    .item-card:after{display:none}
+    .item-photo{height:220px;background:#e9e4da!important}
+    .item-photo img{filter:saturate(.78) contrast(.98)}
+    .gender-modal{background:#fffdfa}.gender-option.selected{background:#f1eee5;border-color:#656158}
+    .gender-option:first-child .gender-icon{color:#8d5f70}.gender-option:last-child .gender-icon{color:#5f7188}
+    .wardrobe-tools{background:#fffdfa;border:1px solid #e4dfd5}
+    .season-filter.active{background:#d8df7e;border-color:#d0d778}
+    .filter.active{background:#302d29}
+    .outfit-look{background:#e8e3d8}.outfit-look.alt{background:#ddd9cd}.outfit-look.third{background:#ded8e8}
+    body{background:#f6f7f4!important}
+    body:before{display:none}
+    .app{grid-template-columns:220px minmax(0,1fr)}
+    .sidebar{background:#25313b!important;box-shadow:none;border-inline-end:1px solid #33434f}
+    .brand{letter-spacing:.2px}
+    .brand-mark{background:#dbe7b4!important;box-shadow:none!important;color:#25313b;border-radius:10px}
+    nav{gap:6px}
+    .nav-btn{min-height:46px;color:#bdc7c0;border-radius:8px}
+    .nav-btn.active{background:#edf1e6!important;color:#25313b!important;box-shadow:none}
+    .lang-btn{border-radius:8px}
+    main{padding:32px 40px 48px;max-width:1500px;width:100%;margin-inline:auto}
+    .topbar{height:58px;margin-bottom:24px}
+    .topbar h1{font-size:26px;font-weight:700;letter-spacing:-.6px}
+    .icon-btn,.primary-btn,.secondary-btn{border-radius:9px}
+    .icon-btn{background:#fff!important;border-color:#e1e5de}
+    .primary-btn{background:#4f6653!important;color:#fff!important;border:1px solid #455c49;box-shadow:none!important}
+    .secondary-btn{background:#fff;border-color:#dde1da}
+    .card{background:#fff!important;border:1px solid #e3e6df!important;border-radius:14px!important;box-shadow:none!important}
+    .card:hover{transform:none!important;box-shadow:none!important}
+    .grid-main{grid-template-columns:minmax(0,1.7fr) minmax(280px,.65fr);gap:18px}
+    .hero{min-height:238px;background:#e9ede5!important;border:1px solid #dde4d7!important;border-radius:14px!important;padding:34px}
+    .hero-copy{max-width:62%}
+    .eyebrow{color:#758071;font-size:12px;text-transform:uppercase;letter-spacing:1.2px}
+    .hero h2{font-size:38px;line-height:1.12;margin:12px 0 12px;font-weight:700;color:#26322a}
+    .hero p{color:#687268;max-width:460px}
+    .hero-art{left:18px;bottom:-34px;opacity:.78}
+    .shirt{background:#f8f8f3;border-color:#d0d6cb;box-shadow:none}
+    .shirt:before{background:#e3e8dc;border-color:#cbd2c3}
+    .shirt:after{background:#9bad87;border-radius:4px}
+    .right-col{gap:18px}
+    .mood-card,.skin-card{padding:18px}
+    .section-head{margin-bottom:12px}
+    .section-head h3{font-size:16px;font-weight:700}
+    .mood-options{gap:7px}
+    .mood{min-height:68px;border:1px solid #e1e5de!important;border-radius:9px;background:#fafbf8!important}
+    .mood.active{border:1px solid #718174!important;background:#edf1e9!important;box-shadow:none!important}
+    .mood[data-mood="calm"],.mood[data-mood="confident"],.mood[data-mood="happy"]{background:#fafbf8!important}
+    .skin-card{background:#fff!important}
+    .skin{border:2px solid #fff;outline:1px solid #e1e4de}
+    .skin.active{outline:2px solid #718174}
+    .quick{margin-top:18px}
+    .upload-strip{gap:10px}
+    .upload-card{min-height:106px;border:1px dashed #ccd3c7;border-radius:10px;background:#fafbf8!important;color:#7d8378}
+    .upload-icon{background:#edf1e9!important;color:#667264;border-radius:8px}
+    .filters{padding:0;margin-bottom:14px}
+    .filter{border-radius:8px;border-color:#dde2da;background:#fff;color:#596258}
+    .filter.active{background:#25313b!important;color:#fff}
+    .season-tools{gap:6px}
+    .season-filter{border-radius:8px;background:#fff}
+    .season-filter.active{background:#dbe5b4!important;border-color:#bfcf91;color:#2e3a2d}
+    .wardrobe-tools{padding:10px;border:1px solid #e1e5de;background:#fff;border-radius:12px}
+    .gender-switch{border-radius:8px;background:#fff;margin:10px 0 14px}
+    .wardrobe-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .item-card{padding:7px!important;border-radius:12px!important}
+    .item-photo{height:190px;border-radius:9px;background:#ecefe8!important}
+    .item-photo img{filter:saturate(.82) contrast(.98)}
+    .item-card h4{margin:10px 5px 3px}
+    .item-card p{margin:0 5px 5px;color:#898d85;font-size:12px}
+    .outfits{gap:12px}
+    .outfit-card{border-radius:12px!important}
+    .outfit-look,.outfit-look.alt,.outfit-look.third{background:#edf0e8!important;height:220px;border-bottom:1px solid #e3e6df}
+    .garment-top{background:var(--look-color,#cdd4c4)!important}
+    .garment-pants{background:var(--pant-color,#aeb7a5)!important}
+    .outfit-info{padding:12px}
+    .stats-grid{gap:12px}
+    .stat strong{font-size:28px}
+    .chart{background:#fff;border-radius:12px}
+    .bar-wrap:nth-child(n) .bar{background:#899a7d!important;border-radius:5px 5px 2px 2px}
+    .modal-backdrop{background:rgba(35,43,39,.38)}
+    .modal{border-radius:14px}
+    .gender-modal{background:#fff!important}
+    .gender-option{border-radius:12px;border-color:#dde2da}
+    .gender-option.selected{background:#edf1e9!important;border-color:#718174!important}
+    .gender-option:first-child .gender-icon{color:#92798a}.gender-option:last-child .gender-icon{color:#667d91}
+    .toast{background:#25313b;border-radius:8px}
+    @media(max-width:980px){
+      .app{grid-template-columns:76px 1fr}
+      main{padding:24px}
+      .grid-main{grid-template-columns:1fr}
+      .right-col{grid-template-columns:1fr 1fr}
+      .wardrobe-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+    @media(max-width:680px){
+      body{padding-bottom:68px}
+      .sidebar{background:#25313b!important}
+      main{padding:16px 12px 28px}
+      .topbar{height:auto;margin-bottom:16px}
+      .topbar h1{font-size:21px}
+      .hero{min-height:250px;padding:22px}
+      .hero-copy{max-width:78%}
+      .hero h2{font-size:27px}
+      .hero-art{left:-24px;opacity:.32}
+      .right-col{grid-template-columns:1fr}
+      .wardrobe-tools{align-items:flex-start}
+      .wardrobe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .item-photo{height:160px}
+      .stats-grid{grid-template-columns:1fr}
+    }
+    /* Complete pastel editorial redesign */
+    :root{
+      --bg:#f8f5f1;
+      --surface:#fffdfb;
+      --ink:#3f3a45;
+      --muted:#918997;
+      --line:#eee8e2;
+      --accent:#efb8c8;
+      --accent-2:#b9d8e8;
+      --accent-3:#d8cfee;
+      --accent-4:#f3dfb6;
+      --shadow:0 16px 45px rgba(95,76,91,.08);
+    }
+    body{
+      background:
+        radial-gradient(circle at 5% 12%,rgba(239,184,200,.22),transparent 24%),
+        radial-gradient(circle at 93% 9%,rgba(185,216,232,.24),transparent 24%),
+        radial-gradient(circle at 85% 86%,rgba(216,207,238,.20),transparent 22%),
+        #f8f5f1!important;
+    }
+    body:before{display:none}
+    .app{grid-template-columns:210px minmax(0,1fr)}
+    .sidebar{
+      height:calc(100vh - 28px);
+      top:14px;
+      margin:14px 0 14px 14px;
+      width:196px;
+      border-radius:24px;
+      background:linear-gradient(180deg,#fff 0%,#fbf9f7 100%)!important;
+      color:var(--ink)!important;
+      border:1px solid #eee8e2;
+      box-shadow:var(--shadow);
+    }
+    .brand{color:#51495a}
+    .brand-mark{
+      border-radius:14px 14px 14px 5px;
+      background:linear-gradient(135deg,#efb8c8,#d8cfee)!important;
+      color:#fff!important;
+      box-shadow:0 8px 18px rgba(205,159,181,.22);
+    }
+    nav{margin-top:36px;gap:9px}
+    .nav-btn{
+      min-height:50px;
+      border-radius:13px;
+      color:#99909c;
+      padding:0 13px;
+      transition:.18s ease;
+    }
+    .nav-btn.active{
+      background:linear-gradient(135deg,#f6dce5,#eee8f7)!important;
+      color:#5e5061!important;
+      box-shadow:inset 0 0 0 1px rgba(197,173,193,.12);
+    }
+    .nav-icon{font-size:16px}
+    .lang-btn{
+      color:#776f78;
+      border:1px solid #eee8e2;
+      background:#faf8f5;
+      border-radius:12px;
+    }
+    .avatar{background:linear-gradient(135deg,#efc8b6,#d9b5a8);border-color:#fff}
+    main{max-width:none;padding:30px 42px 50px}
+    .topbar{margin-bottom:22px}
+    .topbar h1{font-size:28px;color:#4a434d;letter-spacing:-1.2px}
+    .icon-btn{
+      border-radius:14px;
+      background:#fff!important;
+      border:1px solid #eee8e2;
+      color:#7d7180;
+    }
+    .primary-btn{
+      border-radius:14px;
+      background:linear-gradient(135deg,#efb8c8,#e9aebf)!important;
+      color:#fff!important;
+      border:0;
+      box-shadow:0 10px 24px rgba(226,158,180,.20)!important;
+    }
+    .secondary-btn{border-radius:14px;background:#fff;border:1px solid #eee8e2}
+    .grid-main{grid-template-columns:minmax(0,1.55fr) minmax(280px,.70fr);gap:20px}
+    .card{border:1px solid #eee8e2!important;border-radius:22px!important;box-shadow:var(--shadow)!important}
+    .card:hover{box-shadow:0 20px 50px rgba(95,76,91,.11)!important}
+    .hero{
+      min-height:260px;
+      padding:32px;
+      background:linear-gradient(120deg,#f4d8df 0%,#ede5f4 48%,#dceaf2 100%)!important;
+      border:0!important;
+      overflow:hidden;
+    }
+    .hero:after{
+      content:"";
+      position:absolute;
+      width:260px;height:260px;
+      right:-70px;top:-130px;
+      border-radius:50%;
+      background:rgba(255,255,255,.35);
+    }
+    .eyebrow{color:#9b7e8b;letter-spacing:.4px}
+    .hero h2{font-family:Georgia,"Times New Roman",serif;font-size:38px;color:#554a59;line-height:1.08}
+    .hero p{color:#7d7180}
+    .hero-art{left:-10px;bottom:-48px;opacity:.92;transform:rotate(-10deg)}
+    .shirt{background:#fffaf8;border:0;border-radius:76px 76px 24px 24px;box-shadow:0 18px 30px rgba(127,111,129,.10)}
+    .shirt:before{background:#f4e3e8;border:0}
+    .shirt:after{background:linear-gradient(180deg,#b9d8e8,#efb8c8);border-radius:30px}
+    .right-col{gap:20px}
+    .mood-card,.skin-card{padding:20px}
+    .mood-card{background:linear-gradient(145deg,#fffdfb,#fbf7f8)!important}
+    .skin-card{background:linear-gradient(145deg,#fffdfb,#f7f8fa)!important}
+    .mood-options{gap:7px}
+    .mood{
+      min-height:78px;
+      border:1px solid #eee8e2!important;
+      border-radius:16px;
+      background:#fff!important;
+      color:#766d78;
+    }
+    .mood[data-mood="calm"],.mood[data-mood="confident"],.mood[data-mood="happy"]{background:#fff!important}
+    .mood.active{
+      border:1px solid #d7b6c5!important;
+      background:linear-gradient(145deg,#f9edf1,#eeeaf7)!important;
+      box-shadow:0 8px 18px rgba(196,160,180,.10)!important;
+    }
+    .skin{box-shadow:0 3px 10px rgba(91,75,85,.08)}
+    .upload-strip{gap:10px}
+    .upload-card{
+      min-height:112px;
+      border:1px dashed #ddd4cc!important;
+      border-radius:18px;
+      background:#fff!important;
+    }
+    .upload-card:nth-child(1){background:linear-gradient(145deg,#fff,#fff7f4)!important}
+    .upload-card:nth-child(2){background:linear-gradient(145deg,#fff,#f4f8fb)!important}
+    .upload-card:nth-child(3){background:linear-gradient(145deg,#fff,#f7f4fb)!important}
+    .upload-icon{border-radius:12px;background:#f5edf1!important;color:#91798a}
+    .wardrobe-tools{background:rgba(255,255,255,.72);border:1px solid #eee8e2;border-radius:18px;padding:12px}
+    .filter,.season-filter,.gender-switch{
+      border-radius:12px;
+      border:1px solid #eee8e2;
+      background:#fff;
+      color:#756e77;
+    }
+    .filter.active{background:#5d5364!important;color:#fff}
+    .season-filter.active{background:linear-gradient(135deg,#dcecf3,#e8e1f3)!important;border-color:#cadde8;color:#5e6670}
+    .gender-switch{margin:10px 0 14px}
+    .wardrobe-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .item-card{border-radius:20px!important;padding:8px!important}
+    .item-card:after{display:none}
+    .item-photo{height:210px;border-radius:15px!important;background:linear-gradient(135deg,#f1e6e8,#e9edf3)!important}
+    .item-photo img{filter:saturate(.82) contrast(.96)}
+    .item-photo:after{background:linear-gradient(180deg,transparent 60%,rgba(84,71,84,.12))}
+    .item-card h4{color:#4e4753;margin:10px 6px 3px}
+    .item-card p{color:#9a9299;margin:0 6px 8px}
+    .outfits{gap:14px}
+    .outfit-look,.outfit-look.alt,.outfit-look.third{
+      height:230px!important;
+      border-bottom:1px solid #eee8e2;
+      background:linear-gradient(145deg,#f4eced,#edf3f6)!important;
+    }
+    .outfit-look.alt{background:linear-gradient(145deg,#eff0f7,#f5edf4)!important}
+    .outfit-look.third{background:linear-gradient(145deg,#edf5ed,#f6f1df)!important}
+    .outfit-info h4{color:#514957}
+    .outfit-info p{color:#988f99}
+    .stat{background:linear-gradient(145deg,#fff,#fdfafb)!important}
+    .chart{background:#fff;border-radius:18px}
+    .bar-wrap:nth-child(n) .bar{background:linear-gradient(180deg,#efb8c8,#d8cfee)!important;border-radius:8px 8px 3px 3px}
+    .bar-wrap:nth-child(3n+2) .bar{background:linear-gradient(180deg,#b9d8e8,#b6d0e1)!important}
+    .bar-wrap:nth-child(3n) .bar{background:linear-gradient(180deg,#d8cfee,#efcbd7)!important}
+    .gender-modal{background:linear-gradient(145deg,#fffdfb,#fbf6f8)!important}
+    .gender-option{border-radius:18px;border:1px solid #eee8e2}
+    .gender-option.selected{background:linear-gradient(145deg,#f8eaf0,#eeeaf7)!important;border-color:#d7b6c5!important}
+    .gender-option:first-child .gender-icon{color:#d79db1}
+    .gender-option:last-child .gender-icon{color:#94aec1}
+    .toast{border-radius:14px;background:#5d5364}
+    @media(max-width:980px){
+      .app{grid-template-columns:78px minmax(0,1fr)}
+      .sidebar{width:64px;margin:14px 0 14px 14px;padding:22px 8px}
+      main{padding:24px}
+      .grid-main{grid-template-columns:1fr}
+      .right-col{grid-template-columns:1fr 1fr}
+      .wardrobe-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+    @media(max-width:680px){
+      .app{display:block}
+      .sidebar{
+        position:fixed;z-index:30;left:8px;right:8px;bottom:8px;top:auto;width:auto;height:62px;
+        margin:0;border-radius:18px;padding:7px 8px
+      }
+      main{padding:16px 12px 82px}
+      .topbar h1{font-size:21px}
+      .hero{min-height:250px;padding:22px}
+      .hero h2{font-size:29px}
+      .hero-copy{max-width:72%}
+      .right-col{grid-template-columns:1fr}
+      .wardrobe-tools{align-items:flex-start}
+      .wardrobe-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+      .item-photo{height:155px}
+      .gender-options{gap:10px}
+    }
+    :root{
+      --bg:#ddd7df;
+      --surface:#f3eef2;
+      --ink:#393441;
+      --muted:#77717f;
+      --line:#d5cdd7;
+    }
+    body{
+      background:
+        radial-gradient(ellipse at 10% 12%,rgba(226,186,202,.36),transparent 30%),
+        radial-gradient(ellipse at 88% 18%,rgba(177,197,215,.36),transparent 28%),
+        #e2dce3!important;
+    }
+    .sidebar{
+      background:linear-gradient(180deg,#f0e9ed,#e9e3e9)!important;
+      border-color:#d6cdd6;
+    }
+    .brand,.topbar h1{color:#393441}
+    .nav-btn{color:#706978}
+    .nav-btn.active{background:#d9cbd8!important;color:#453d4b!important}
+    main{color:#393441}
+    .card{background:#f8f4f6!important;border-color:#ddd4dc!important}
+    .hero{
+      background:linear-gradient(120deg,#ddc4ce 0%,#d1c9df 54%,#c2d5de 100%)!important;
+    }
+    .hero h2{color:#453c4a}
+    .hero p{color:#625a68}
+    .primary-btn{background:linear-gradient(135deg,#9b718a,#826f91)!important;color:#fff!important}
+    .mood-card,.skin-card{background:#f7f2f5!important}
+    .mood{background:#ece6ed!important;color:#514956}
+    .mood.active{background:#d9cbdc!important;border-color:#a88ba9!important}
+    .upload-card,.upload-card:nth-child(n){background:#eee8ed!important;color:#6d6671}
+    .upload-icon{background:#ded3df!important}
+    .wardrobe-tools{background:#eee8ed;border-color:#d8ced9}
+    .filter,.season-filter,.gender-switch{background:#e8e1e9;color:#514956;border-color:#d6cbd8}
+    .filter.active{background:#67566f!important;color:#fff}
+    .season-filter.active{background:#c9d8dc!important;border-color:#aabfc5;color:#394950}
+    .item-card{background:#f5eff3!important}
+    .item-photo{background:linear-gradient(135deg,#d9cbd5,#c8d6dc)!important}
+    .outfit-look,.outfit-look.alt,.outfit-look.third{background:linear-gradient(140deg,#d8c6d0,#c6d5dc)!important}
+    .outfit-look.alt{background:linear-gradient(140deg,#cec9df,#d9cdd5)!important}
+    .outfit-look.third{background:linear-gradient(140deg,#cadbd5,#e2d7c9)!important}
+    .stat,.chart{background:#f5eff3!important}
+    .gender-modal{background:#eee8ed!important}
+    .gender-option{background:#e5dce5;border-color:#d2c7d3}
+    .gender-option.selected{background:#d5c6d7!important;border-color:#a88ba9!important}
+    .gender-option[data-gender="female"] .gender-icon{color:#a76f8b}
+    .gender-option[data-gender="male"] .gender-icon{color:#658198}
+    .gender-option[data-gender="girl"] .gender-icon{color:#c17d98}
+    .gender-option[data-gender="boy"] .gender-icon{color:#668b9c}
+    .gender-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:680px){.sidebar{background:#e9e3e9!important}}
+    .install-btn[hidden]{display:none!important}
+    @media(max-width:680px){.gender-options{grid-template-columns:1fr 1fr}.gender-option{min-height:150px}.wardrobe-tools{align-items:flex-start}.season-tools{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">S</div><span>Staylora</span></div>
+      <nav>
+        <button class="nav-btn active" data-page="homePage"><span class="nav-icon">⌂</span><span data-i18n="home">الرئيسية</span></button>
+        <button class="nav-btn" data-page="wardrobePage"><span class="nav-icon">▦</span><span data-i18n="wardrobe">خزانتي</span></button>
+        <button class="nav-btn" data-page="stylingPage"><span class="nav-icon">✦</span><span data-i18n="styling">التنسيقات</span></button>
+        <button class="nav-btn" data-page="dashboardPage"><span class="nav-icon">▥</span><span data-i18n="dashboard">الإحصائيات</span></button>
+      </nav>
+      <div class="sidebar-bottom"><button class="lang-btn" id="langBtn">English</button><div class="profile-mini"><div class="avatar"></div><div><strong data-i18n="hello">أهلاً بك</strong><br><small data-i18n="styleMember">عضوة الأناقة</small></div></div></div>
+    </aside>
+    <main>
+      <header class="topbar"><h1 id="pageTitle" data-i18n="homeTitle">صباحك أنيق ✨</h1><div class="top-actions"><button class="secondary-btn install-btn" id="installAppBtn" data-i18n="installApp" hidden>تثبيت التطبيق</button><button class="icon-btn" id="notificationBtn" title="Notifications">♡</button><button class="primary-btn" id="cameraBtn"><span>＋</span><span data-i18n="addPiece">أضيفي قطعة</span></button></div></header>
+      <section class="page active" id="homePage">
+        <div class="grid-main">
+          <div>
+            <article class="card hero"><div class="hero-copy"><div class="eyebrow" data-i18n="dailyInspiration">إلهامك اليومي</div><h2 data-i18n="heroTitle">لون يعكس طاقتك <br>ويحسن مزاجك</h2><p data-i18n="heroText">أخبرينا بمزاجك لنختار ألواناً مريحة ومصممة خصيصاً لك.</p><button class="primary-btn" id="getOutfitBtn" data-i18n="getOutfit">اقترح لي إطلالة</button></div><div class="hero-art"><div class="shirt"></div></div></article>
+            <div class="quick"><div class="section-head"><h3 data-i18n="quickAdd">أضيفي قطعك بسرعة</h3><button class="text-btn" id="openWardrobeBtn" data-i18n="viewAll">عرض الكل</button></div><div class="upload-strip">
+              <label class="upload-card"><input type="file" accept="image/*"><span class="upload-icon">＋</span><span data-i18n="top">أعلى</span></label>
+              <label class="upload-card"><input type="file" accept="image/*"><span class="upload-icon">＋</span><span data-i18n="bottom">أسفل</span></label>
+              <label class="upload-card"><input type="file" accept="image/*"><span class="upload-icon">＋</span><span data-i18n="shoes">حذاء أو إكسسوار</span></label>
+            </div></div>
+          </div>
+          <aside class="right-col">
+            <article class="card mood-card"><div class="section-head"><h3 data-i18n="todayMood">مودك النهاردة؟</h3></div><div class="mood-options"><button class="mood" data-mood="calm"><span class="emoji">☁️</span><span data-i18n="calm">هادئ</span></button><button class="mood" data-mood="confident"><span class="emoji">🔥</span><span data-i18n="confident">واثق</span></button><button class="mood" data-mood="happy"><span class="emoji">☀️</span><span data-i18n="happy">مبهج</span></button></div></article>
+            <article class="card skin-card"><div class="section-head"><h3 data-i18n="skinTone">لون بشرتك</h3></div><p style="margin:0;color:var(--muted);font-size:13px" data-i18n="skinHint">اختاري الأقرب أو صوري بشرتك</p><div class="skin-list"><button class="skin" style="background:#f4d8c3" data-tone="light"></button><button class="skin" style="background:#dfb58f" data-tone="medium-light"></button><button class="skin" style="background:#bd8965" data-tone="medium"></button><button class="skin" style="background:#946343" data-tone="medium-dark"></button><button class="skin" style="background:#5c3827" data-tone="deep"></button></div></article>
+          </aside>
+        </div>
+      </section>
+      <section class="page" id="wardrobePage">
+        <div class="wardrobe-tools">
+          <div class="filters"><button class="filter active" data-filter="all" data-i18n="all">الكل</button><button class="filter" data-filter="top" data-i18n="tops">أعلى</button><button class="filter" data-filter="bottom" data-i18n="bottoms">أسفل</button><button class="filter" data-filter="dress" data-i18n="dresses">فساتين</button><button class="filter" data-filter="shoes" data-i18n="shoesLabel">أحذية</button><button class="filter" data-filter="accessory" data-i18n="accessories">إكسسوارات</button><button class="filter" data-filter="outerwear" data-i18n="outerwear">ملابس خارجية</button></div>
+          <div class="season-tools"><button class="season-filter active" data-season="all" data-i18n="allSeasons">كل المواسم</button><button class="season-filter" data-season="summer" data-i18n="summer">صيفي</button><button class="season-filter" data-season="winter" data-i18n="winter">شتوي</button></div>
+        </div>
+        <button class="gender-switch" id="genderSwitch" data-i18n="changeGender">تغيير الجنس</button>
+        <div class="wardrobe-grid" id="wardrobeGrid"></div>
+      </section>
+      <section class="page" id="stylingPage">
+        <div class="section-head"><div><h3 data-i18n="suggestedLooks">إطلالات مقترحة لك</h3><p style="margin:6px 0 0;color:var(--muted)" data-i18n="basedOn">بناءً على مزاجك ولون بشرتك</p></div></div>
+        <div class="outfits">
+          <article class="card outfit-card"><div class="outfit-look" style="--look-color:#f1ede3;--pant-color:#969e86"><div class="garment-top"></div><div class="garment-pants"></div></div><div class="outfit-info"><h4 data-i18n="softCasual">كاجوال هادئ</h4><p data-i18n="softCasualDesc">بيج + أخضر حكيم</p><div class="look-colors"><i style="background:#f1ede3"></i><i style="background:#969e86"></i><i style="background:#d8c9b7"></i></div></div></article>
+          <article class="card outfit-card"><div class="outfit-look alt" style="--look-color:#f7f5ef;--pant-color:#5e5a55"><div class="garment-top"></div><div class="garment-pants"></div></div><div class="outfit-info"><h4 data-i18n="modernClassic">كلاسيك عصري</h4><p data-i18n="modernClassicDesc">كريمي + رمادي محايد</p><div class="look-colors"><i style="background:#f7f5ef"></i><i style="background:#5e5a55"></i><i style="background:#b78965"></i></div></div></article>
+          <article class="card outfit-card"><div class="outfit-look third" style="--look-color:#9c86bd;--pant-color:#e8e3d8"><div class="garment-top"></div><div class="garment-pants"></div></div><div class="outfit-info"><h4 data-i18n="colorEnergy">طاقة لونية</h4><p data-i18n="colorEnergyDesc">لافندر + بيج ناعم</p><div class="look-colors"><i style="background:#9c86bd"></i><i style="background:#e8e3d8"></i><i style="background:#d4ff54"></i></div></div></article>
+        </div>
+      </section>
+      <section class="page" id="dashboardPage">
+        <div class="stats-grid"><article class="card stat"><span data-i18n="visitors">الزوار الفريدون</span><strong id="visitorCount">1,284</strong><small style="color:#6c9e34" data-i18n="growth">↑ 12.5% هذا الأسبوع</small></article><article class="card stat"><span data-i18n="benefited">استفادوا من التنسيقات</span><strong id="benefitCount">846</strong><small data-i18n="today">اليوم: 38 شخصاً</small></article><article class="card stat"><span data-i18n="savedLooks">إطلالات محفوظة</span><strong id="savedCount">327</strong><small data-i18n="savings">+24 خلال أسبوع</small></article></div>
+        <article class="card"><div class="section-head" style="padding:20px 20px 0"><h3 data-i18n="weeklyActivity">نشاط الأسبوع</h3></div><div class="chart" id="chart"></div></article>
+      </section>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="genderModal"><div class="modal gender-modal"><h2 data-i18n="genderTitle">اختاري لمن؟</h2><p data-i18n="genderHint">ملابس النساء والرجال والأطفال، لكل الأعمار والمواسم</p><div class="gender-options"><button class="gender-option" data-gender="female"><span class="gender-icon">♀</span><strong data-i18n="female">نساء</strong></button><button class="gender-option" data-gender="male"><span class="gender-icon">♂</span><strong data-i18n="male">رجال</strong></button><button class="gender-option" data-gender="girl"><span class="gender-icon">✿</span><strong data-i18n="girls">بنات</strong></button><button class="gender-option" data-gender="boy"><span class="gender-icon">✦</span><strong data-i18n="boys">أولاد</strong></button></div><div class="gender-modal-actions"><button class="primary-btn" id="confirmGender" data-i18n="continue" disabled>متابعة</button></div></div></div>
+  <div class="modal-backdrop" id="cameraModal"><div class="modal"><div class="modal-head"><h3 data-i18n="capturePiece">صوري قطعة ملابس</h3><button class="close-btn" id="closeModal">×</button></div><div class="camera-box" id="cameraBox"><span data-i18n="cameraHint">استخدمي الكاميرا أو اختاري صورة من الجهاز</span><video id="video" autoplay playsinline hidden></video><img id="preview" hidden></div><div class="camera-actions"><button class="secondary-btn" id="choosePhoto" data-i18n="choosePhoto">اختيار صورة</button><button class="primary-btn" id="captureBtn" data-i18n="openCamera">فتح الكاميرا</button></div><input type="file" id="photoInput" accept="image/*" hidden></div></div>
+  <div class="toast" id="toast"></div>
+  <script>
+    const translations={
+      ar:{home:"الرئيسية",wardrobe:"خزانتي",styling:"التنسيقات",dashboard:"الإحصائيات",hello:"أهلاً بك",styleMember:"عضوة الأناقة",homeTitle:"صباحك أنيق ✨",addPiece:"أضيفي قطعة",dailyInspiration:"إلهامك اليومي",heroTitle:"لون يعكس طاقتك <br>ويحسن مزاجك",heroText:"أخبرينا بمزاجك لنختار ألواناً مريحة ومصممة خصيصاً لك.",getOutfit:"اقترح لي إطلالة",quickAdd:"أضيفي قطعك بسرعة",viewAll:"عرض الكل",top:"أعلى",bottom:"أسفل",shoes:"حذاء أو إكسسوار",todayMood:"مودك النهاردة؟",calm:"هادئ",confident:"واثق",happy:"مبهج",skinTone:"لون بشرتك",skinHint:"اختاري الأقرب أو صوري بشرتك",all:"الكل",tops:"أعلى",bottoms:"أسفل",dresses:"فساتين",accessories:"إكسسوارات",linenShirt:"قميص كتان",beige:"بيج · نسائي",wideTrousers:"بنطلون واسع",sage:"أخضر حكيم · كاجوال",summerDress:"فستان صيفي",brown:"بني · كلاسيك",shoulderBag:"حقيبة كتف",cream:"كريمي · يومي",softBlazer:"بليزر ناعم",lavender:"لافندر · كلاسيك",classicJeans:"جينز كلاسيك",denim:"دنيم · كاجوال",suggestedLooks:"إطلالات مقترحة لك",basedOn:"بناءً على مزاجك ولون بشرتك",softCasual:"كاجوال هادئ",softCasualDesc:"بيج + أخضر حكيم",modernClassic:"كلاسيك عصري",modernClassicDesc:"كريمي + رمادي محايد",colorEnergy:"طاقة لونية",colorEnergyDesc:"لافندر + بيج ناعم",visitors:"الزوار الفريدون",growth:"↑ 12.5% هذا الأسبوع",benefited:"استفادوا من التنسيقات",today:"اليوم: 38 شخصاً",savedLooks:"إطلالات محفوظة",savings:"+24 خلال أسبوع",weeklyActivity:"نشاط الأسبوع",capturePiece:"صوري قطعة ملابس",cameraHint:"استخدمي الكاميرا أو اختاري صورة من الجهاز",choosePhoto:"اختيار صورة",openCamera:"فتح الكاميرا"},
+      en:{home:"Home",wardrobe:"Wardrobe",styling:"Outfits",dashboard:"Analytics",hello:"Welcome",styleMember:"Style Member",homeTitle:"A stylish morning ✨",addPiece:"Add piece",dailyInspiration:"Your daily inspiration",heroTitle:"Colors that reflect <br>your energy",heroText:"Tell us your mood and we will suggest a palette made for you.",getOutfit:"Recommend a look",quickAdd:"Add pieces quickly",viewAll:"View all",top:"Top",bottom:"Bottom",shoes:"Shoes or accessory",todayMood:"How do you feel?",calm:"Calm",confident:"Confident",happy:"Happy",skinTone:"Skin tone",skinHint:"Choose the closest shade or take a photo",all:"All",tops:"Tops",bottoms:"Bottoms",dresses:"Dresses",accessories:"Accessories",linenShirt:"Linen shirt",beige:"Beige · Feminine",wideTrousers:"Wide trousers",sage:"Sage · Casual",summerDress:"Summer dress",brown:"Brown · Classic",shoulderBag:"Shoulder bag",cream:"Cream · Everyday",softBlazer:"Soft blazer",lavender:"Lavender · Classic",classicJeans:"Classic jeans",denim:"Denim · Casual",suggestedLooks:"Recommended looks",basedOn:"Based on your mood and skin tone",softCasual:"Soft casual",softCasualDesc:"Beige + sage",modernClassic:"Modern classic",modernClassicDesc:"Cream + neutral grey",colorEnergy:"Color energy",colorEnergyDesc:"Lavender + soft beige",visitors:"Unique visitors",growth:"↑ 12.5% this week",benefited:"Outfit beneficiaries",today:"Today: 38 people",savedLooks:"Saved looks",savings:"+24 this week",weeklyActivity:"Weekly activity",capturePiece:"Capture a clothing piece",cameraHint:"Use the camera or choose an image",choosePhoto:"Choose photo",openCamera:"Open camera"}
+    };
+    let lang=localStorage.getItem("stayloraLang")||"ar";
+    function applyLanguage(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.getElementById("langBtn").textContent=lang==="ar"?"English":"العربية";document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[lang][key])el.innerHTML=translations[lang][key]});localStorage.setItem("stayloraLang",lang)}
+    const extraLabels={
+      ar:{shoesLabel:"أحذية",outerwear:"ملابس خارجية",allSeasons:"كل المواسم",summer:"صيفي",winter:"شتوي",changeGender:"تغيير الفئة",genderTitle:"اختاري لمن؟",genderHint:"ملابس النساء والرجال والأطفال، لكل الأعمار والمواسم",female:"نساء",male:"رجال",girls:"بنات",boys:"أولاد",continue:"متابعة",installApp:"تثبيت التطبيق"},
+      en:{shoesLabel:"Shoes",outerwear:"Outerwear",allSeasons:"All seasons",summer:"Summer",winter:"Winter",changeGender:"Change category",genderTitle:"Who are you shopping for?",genderHint:"Women's, men's and children's clothing for every season",female:"Women",male:"Men",girls:"Girls",boys:"Boys",continue:"Continue",installApp:"Install app"}
+    };
+    function applyExtraLabels(){Object.entries(extraLabels[lang]).forEach(([key,text])=>document.querySelectorAll(`[data-i18n="${key}"]`).forEach(el=>el.textContent=text))}
+    document.getElementById("langBtn").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";applyLanguage();applyExtraLabels();renderChart();renderWardrobe()});applyLanguage();applyExtraLabels();
+    function showPage(id,titleKey){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.getElementById(id).classList.add("active");const keys={homePage:"homeTitle",wardrobePage:"wardrobe",stylingPage:"styling",dashboardPage:"dashboard"};document.getElementById("pageTitle").innerHTML=translations[lang][keys[id]]}
+    document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));document.getElementById("openWardrobeBtn").addEventListener("click",()=>showPage("wardrobePage"));
+    document.querySelectorAll(".mood").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".mood").forEach(b=>b.classList.remove("active"));btn.classList.add("active");localStorage.setItem("stayloraMood",btn.dataset.mood)}));
+    document.querySelectorAll(".skin").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".skin").forEach(b=>b.classList.remove("active"));btn.classList.add("active");localStorage.setItem("stayloraTone",btn.dataset.tone);showToast(lang==="ar"?"تم حفظ لون بشرتك":"Your skin tone was saved")}));
+    let selectedGender=localStorage.getItem("stayloraGender")||"";
+    let selectedCategory="all";
+    let selectedSeason="all";
+    const wardrobeItems=[
+      {gender:"female",category:"top",season:"summer",icon:"👚",ar:"بلوزة صيفي",en:"Summer blouse",arDetail:"قطن · حريمي",enDetail:"Cotton · Women's",bg:"#eee6dd"},
+      {gender:"female",category:"top",season:"winter",icon:"🧶",ar:"بلوزة شتوية",en:"Winter knit",arDetail:"صوف ناعم · حريمي",enDetail:"Soft knit · Women's",bg:"#ddd6c9"},
+      {gender:"female",category:"bottom",season:"summer",icon:"👗",ar:"جيبة صيفي",en:"Summer skirt",arDetail:"قطن · حريمي",enDetail:"Cotton · Women's",bg:"#e9dccf"},
+      {gender:"female",category:"bottom",season:"winter",icon:"👖",ar:"بنطلون شتوي",en:"Winter trousers",arDetail:"صوف أو دنيم · حريمي",enDetail:"Wool or denim · Women's",bg:"#cfd5ca"},
+      {gender:"female",category:"dress",season:"summer",icon:"👗",ar:"فستان صيفي",en:"Summer dress",arDetail:"حرير أو كتان · حريمي",enDetail:"Silk or linen · Women's",bg:"#eedfdc"},
+      {gender:"female",category:"dress",season:"winter",icon:"👗",ar:"سواريه شتوي",en:"Winter evening dress",arDetail:"فخم · مناسبات",enDetail:"Evening · Formal",bg:"#ded4ea"},
+      {gender:"female",category:"outerwear",season:"summer",icon:"🧥",ar:"جاكيت خفيف",en:"Light jacket",arDetail:"موسم انتقال · حريمي",enDetail:"Transitional · Women's",bg:"#e2dfd4"},
+      {gender:"female",category:"outerwear",season:"winter",icon:"🧥",ar:"بالطو وبليزر",en:"Coat and blazer",arDetail:"شتوي · كلاسيك",enDetail:"Winter · Classic",bg:"#d7d1c5"},
+      {gender:"female",category:"shoes",season:"summer",icon:"👡",ar:"صندل صيفي",en:"Summer sandal",arDetail:"جلد أو قماش · حريمي",enDetail:"Leather or fabric · Women's",bg:"#e9d9bd"},
+      {gender:"female",category:"shoes",season:"winter",icon:"👢",ar:"حذاء شتوي",en:"Winter boots",arDetail:"جلد · حريمي",enDetail:"Leather · Women's",bg:"#b9ad9e"},
+      {gender:"female",category:"accessory",season:"summer",icon:"🧣",ar:"طرح وسكارف",en:"Scarves and hijabs",arDetail:"حرير أو شيفون · حريمي",enDetail:"Silk or chiffon · Women's",bg:"#ddd7e9"},
+      {gender:"female",category:"accessory",season:"summer",icon:"💎",ar:"مجوهرات وإكسسوارات شعر",en:"Jewelry and hair accessories",arDetail:"ذهب · فضة · خرز",enDetail:"Gold · Silver · Beads",bg:"#efe0de"},
+      {gender:"male",category:"top",season:"summer",icon:"👕",ar:"تيشيرت وقميص صيفي",en:"T-shirt and summer shirt",arDetail:"قطن · رجالي",enDetail:"Cotton · Men's",bg:"#dce5de"},
+      {gender:"male",category:"top",season:"winter",icon:"🧶",ar:"بلوفر شتوي",en:"Winter sweater",arDetail:"صوف · رجالي",enDetail:"Wool · Men's",bg:"#d7d0c2"},
+      {gender:"male",category:"top",season:"summer",icon:"👔",ar:"قميص كاجوال",en:"Casual shirt",arDetail:"كتان · رجالي",enDetail:"Linen · Men's",bg:"#dbe4ea"},
+      {gender:"male",category:"bottom",season:"summer",icon:"🩳",ar:"شورت وبنطلون صيفي",en:"Shorts and summer trousers",arDetail:"قطن · رجالي",enDetail:"Cotton · Men's",bg:"#dcd7c9"},
+      {gender:"male",category:"bottom",season:"winter",icon:"👖",ar:"بنطلون جينز وملمس",en:"Jeans and tailored trousers",arDetail:"دنيم أو صوف · رجالي",enDetail:"Denim or wool · Men's",bg:"#cbd1c7"},
+      {gender:"male",category:"outerwear",season:"summer",icon:"🧥",ar:"جاكيت خفيف",en:"Light jacket",arDetail:"منتصف الموسم · رجالي",enDetail:"Transitional · Men's",bg:"#dedbd0"},
+      {gender:"male",category:"outerwear",season:"winter",icon:"🧥",ar:"جاكيت وبليزر وبالطو",en:"Jacket, blazer and coat",arDetail:"شتوي · كلاسيك",enDetail:"Winter · Classic",bg:"#c8c2b7"},
+      {gender:"male",category:"shoes",season:"summer",icon:"👟",ar:"حذاء رياضي وصيفي",en:"Sneakers and summer shoes",arDetail:"مريح · رجالي",enDetail:"Comfort · Men's",bg:"#dde1d8"},
+      {gender:"male",category:"shoes",season:"winter",icon:"👞",ar:"حذاء جلد كلاسيك",en:"Classic leather shoes",arDetail:"جلد · رسمي",enDetail:"Leather · Formal",bg:"#b4a494"},
+      {gender:"male",category:"top",season:"summer",icon:"🏄",ar:"سويت شيرت صيفي خفيف",en:"Light summer sweatshirt",arDetail:"قطن · كاجوال",enDetail:"Cotton · Casual",bg:"#bfc8c2"},
+      {gender:"male",category:"accessory",season:"all",icon:"⌚",ar:"ساعة وحزام",en:"Watch and belt",arDetail:"جلد أو معدن",enDetail:"Leather or metal",bg:"#d8d1c5"},
+      {gender:"male",category:"accessory",season:"all",icon:"👓",ar:"نظارة وشال",en:"Eyewear and scarf",arDetail:"إكسسوارات رجالي",enDetail:"Men's accessories",bg:"#d7ddec"},
+      {gender:"girl",category:"top",season:"summer",icon:"👚",ar:"تيشيرت وبلوزة بناتي",en:"Girls' tees and tops",arDetail:"قطن خفيف · صيفي",enDetail:"Light cotton · Summer",bg:"#ead9e5"},
+      {gender:"girl",category:"top",season:"winter",icon:"🧶",ar:"كنزة وبلوفر بناتي",en:"Girls' sweaters",arDetail:"دافئ · شتوي",enDetail:"Warm · Winter",bg:"#e4d8d0"},
+      {gender:"girl",category:"bottom",season:"summer",icon:"🩳",ar:"شورت وجيبة بناتي",en:"Girls' shorts and skirts",arDetail:"قطن · صيفي",enDetail:"Cotton · Summer",bg:"#eee0c8"},
+      {gender:"girl",category:"bottom",season:"winter",icon:"👖",ar:"بنطلون بناتي",en:"Girls' trousers",arDetail:"دنيم أو قطن مبطن",enDetail:"Denim or lined cotton",bg:"#d4ddea"},
+      {gender:"girl",category:"dress",season:"summer",icon:"👗",ar:"فستان بناتي صيفي",en:"Girls' summer dress",arDetail:"مريح وملون",enDetail:"Comfortable and colorful",bg:"#efd6df"},
+      {gender:"girl",category:"dress",season:"winter",icon:"👗",ar:"فستان بناتي شتوي",en:"Girls' winter dress",arDetail:"قماش دافئ",enDetail:"Warm fabric",bg:"#dcd5e8"},
+      {gender:"girl",category:"outerwear",season:"winter",icon:"🧥",ar:"جاكيت وبالطو بناتي",en:"Girls' jackets and coats",arDetail:"دافئ للشتاء",enDetail:"Cozy winter layer",bg:"#d4e2dc"},
+      {gender:"girl",category:"shoes",season:"summer",icon:"👡",ar:"صندل وحذاء بناتي",en:"Girls' sandals and shoes",arDetail:"خفيف ومريح",enDetail:"Light and comfortable",bg:"#eadbc7"},
+      {gender:"girl",category:"shoes",season:"winter",icon:"👢",ar:"بوت بناتي",en:"Girls' boots",arDetail:"شتوي",enDetail:"Winter",bg:"#d6c9c4"},
+      {gender:"girl",category:"accessory",season:"all",icon:"🎀",ar:"شنطة وربطات شعر",en:"Girls' bags and hair accessories",arDetail:"إكسسوارات أطفال",enDetail:"Kids' accessories",bg:"#efd9e4"},
+      {gender:"boy",category:"top",season:"summer",icon:"👕",ar:"تيشيرت وقميص أولادي",en:"Boys' tees and shirts",arDetail:"قطن · صيفي",enDetail:"Cotton · Summer",bg:"#d6e5ec"},
+      {gender:"boy",category:"top",season:"winter",icon:"🧶",ar:"بلوفر وسويت شيرت أولادي",en:"Boys' sweaters and sweatshirts",arDetail:"دافئ · شتوي",enDetail:"Warm · Winter",bg:"#d9d9e8"},
+      {gender:"boy",category:"bottom",season:"summer",icon:"🩳",ar:"شورت أولادي",en:"Boys' shorts",arDetail:"قطن مريح",enDetail:"Comfort cotton",bg:"#e8e0cd"},
+      {gender:"boy",category:"bottom",season:"winter",icon:"👖",ar:"بنطلون وجينز أولادي",en:"Boys' trousers and jeans",arDetail:"دنيم أو قطن مبطن",enDetail:"Denim or lined cotton",bg:"#d4ddea"},
+      {gender:"boy",category:"outerwear",season:"summer",icon:"🧥",ar:"جاكيت خفيف أولادي",en:"Boys' light jacket",arDetail:"للموسم المعتدل",enDetail:"For mild weather",bg:"#d4e2dc"},
+      {gender:"boy",category:"outerwear",season:"winter",icon:"🧥",ar:"جاكيت وبالطو أولادي",en:"Boys' jackets and coats",arDetail:"دافئ للشتاء",enDetail:"Cozy winter layer",bg:"#d4d9d1"},
+      {gender:"boy",category:"shoes",season:"summer",icon:"👟",ar:"حذاء رياضي وصيفي أولادي",en:"Boys' sneakers and summer shoes",arDetail:"خفيف للعب",enDetail:"Light and playful",bg:"#dce4d8"},
+      {gender:"boy",category:"shoes",season:"winter",icon:"🥾",ar:"حذاء شتوي أولادي",en:"Boys' winter shoes",arDetail:"متين ومريح",enDetail:"Durable and comfortable",bg:"#d8d0c8"},
+      {gender:"boy",category:"accessory",season:"all",icon:"🧢",ar:"كاب وشنطة أولادي",en:"Boys' caps and bags",arDetail:"إكسسوارات أطفال",enDetail:"Kids' accessories",bg:"#d9e5e9"}
+    ];
+    function renderWardrobe(){
+      const grid=document.getElementById("wardrobeGrid");
+      const items=wardrobeItems.filter(item=>(!selectedGender||item.gender===selectedGender)&&(selectedCategory==="all"||item.category===selectedCategory)&&(selectedSeason==="all"||item.season==="all"||item.season===selectedSeason));
+      const photos=[
+        "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1",
+        "https://images.unsplash.com/photo-1598032895397-b9472444bf93",
+        "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa",
+        "https://images.unsplash.com/photo-1506629082955-511b1aa562c8",
+        "https://images.unsplash.com/photo-1595777457583-95e059d581b8",
+        "https://images.unsplash.com/photo-1566174053879-31528523f8ae",
+        "https://images.unsplash.com/photo-1544022613-e87ca75a784a",
+        "https://images.unsplash.com/photo-1544923246-7730b6fa6f5a",
+        "https://images.unsplash.com/photo-1543163521-1bf539c55dd2",
+        "https://images.unsplash.com/photo-1605348532760-6753d2c43329",
+        "https://images.unsplash.com/photo-1583394838336-acd977736f90",
+        "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338",
+        "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf",
+        "https://images.unsplash.com/photo-1576566588028-4147f3842f27",
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17d6",
+        "https://images.unsplash.com/photo-1591195853828-11db59a44f6b",
+        "https://images.unsplash.com/photo-1473966968600-fa801b869a1a",
+        "https://images.unsplash.com/photo-1551028719-00167b16eac5",
+        "https://images.unsplash.com/photo-1507679799987-c73779587ccf",
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff",
+        "https://images.unsplash.com/photo-1533867617858-e7b97e060509",
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7",
+        "https://images.unsplash.com/photo-1524805444758-089113d48a6d",
+        "https://images.unsplash.com/photo-1511499767150-a48a237f0083",
+        "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea",
+        "https://images.unsplash.com/photo-1503919005314-30d93d07d823",
+        "https://images.unsplash.com/photo-1519689680058-324335c77eba",
+        "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9",
+        "https://images.unsplash.com/photo-1516627145497-ae6968895b74",
+        "https://images.unsplash.com/photo-1471286174890-9c112ffca5b4",
+        "https://images.unsplash.com/photo-1516627145497-ae6968895b74",
+        "https://images.unsplash.com/photo-1503919005314-30d93d07d823",
+        "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea",
+        "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9",
+        "https://images.unsplash.com/photo-1516627145497-ae6968895b74",
+        "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea",
+        "https://images.unsplash.com/photo-1471286174890-9c112ffca5b4",
+        "https://images.unsplash.com/photo-1503919005314-30d93d07d823",
+        "https://images.unsplash.com/photo-1519689680058-324335c77eba",
+        "https://images.unsplash.com/photo-1516627145497-ae6968895b74",
+        "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9",
+        "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea",
+        "https://images.unsplash.com/photo-1471286174890-9c112ffca5b4"
+      ];
+      grid.innerHTML=items.map(item=>{
+        const originalIndex=wardrobeItems.indexOf(item);
+        const photo=photos[originalIndex]||"https://images.unsplash.com/photo-1483985988355-763728e1935b";
+        const title=lang==="ar"?item.ar:item.en;
+        return `<article class="item-card card"><div class="item-photo"><img src="${photo}?auto=format&fit=crop&w=700&q=86" alt="${title}" loading="lazy" onerror="this.parentElement.innerHTML='${item.icon}'"></div><h4>${title}</h4><p>${lang==="ar"?item.arDetail:item.enDetail}</p></article>`;
+      }).join("");
+    }
+    document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));btn.classList.add("active");selectedCategory=btn.dataset.filter;renderWardrobe()}));
+    document.querySelectorAll(".season-filter").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".season-filter").forEach(b=>b.classList.remove("active"));btn.classList.add("active");selectedSeason=btn.dataset.season;renderWardrobe()}));
+    document.querySelectorAll(".upload-card input").forEach(input=>input.addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;const label=e.target.closest(".upload-card"),reader=new FileReader();reader.onload=()=>{label.style.backgroundImage=`url('${reader.result}')`;label.classList.add("filled")};reader.readAsDataURL(file)}));
+    function showToast(message){const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2200)}
+    document.getElementById("getOutfitBtn").addEventListener("click",()=>{showToast(lang==="ar"?"جاهزنا لك 3 إطلالات جديدة":"We prepared 3 new looks");showPage("stylingPage")});
+    const modal=document.getElementById("cameraModal");document.getElementById("cameraBtn").addEventListener("click",()=>modal.classList.add("open"));document.getElementById("closeModal").addEventListener("click",()=>modal.classList.remove("open"));modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
+    document.getElementById("choosePhoto").addEventListener("click",()=>document.getElementById("photoInput").click());
+    document.getElementById("photoInput").addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{const preview=document.getElementById("preview");preview.src=reader.result;preview.hidden=false;document.getElementById("video").hidden=true;showToast(lang==="ar"?"تمت إضافة القطعة":"Piece added")};reader.readAsDataURL(file)});
+    document.getElementById("captureBtn").addEventListener("click",async()=>{try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});const video=document.getElementById("video");video.srcObject=stream;video.hidden=false;document.getElementById("preview").hidden=true;document.getElementById("captureBtn").textContent=lang==="ar"?"التقاط الصورة":"Capture"}catch(_){showToast(lang==="ar"?"لا يمكن فتح الكاميرا، اختاري صورة بدلاً منها":"Camera unavailable; choose a photo instead")}});
+    document.getElementById("notificationBtn").addEventListener("click",()=>showToast(lang==="ar"?"لا توجد تنبيهات جديدة":"No new notifications"));
+    const genderModal=document.getElementById("genderModal");
+    let pendingGender="";
+    document.querySelectorAll(".gender-option").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".gender-option").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");pendingGender=btn.dataset.gender;document.getElementById("confirmGender").disabled=false}));
+    document.getElementById("confirmGender").addEventListener("click",()=>{if(!pendingGender)return;selectedGender=pendingGender;localStorage.setItem("stayloraGender",selectedGender);genderModal.classList.remove("open");renderWardrobe();showToast(lang==="ar"?(selectedGender==="male"?"تم اختيار الخزانة الرجالية":"تم اختيار الخزانة النسائية"):(selectedGender==="male"?"Men's wardrobe selected":"Women's wardrobe selected"))});
+    document.getElementById("genderSwitch").addEventListener("click",()=>genderModal.classList.add("open"));
+    if(!selectedGender)genderModal.classList.add("open");
+    else document.querySelectorAll(".gender-option").forEach(btn=>btn.classList.toggle("selected",btn.dataset.gender===selectedGender));
+    function updateStats(){let visitors=parseInt(localStorage.getItem("stayloraVisitors")||"1284",10),benefited=parseInt(localStorage.getItem("stayloraBenefited")||"846",10);if(!sessionStorage.getItem("stayloraVisited")){visitors++;benefited++;sessionStorage.setItem("stayloraVisited","1")}localStorage.setItem("stayloraVisitors",visitors);localStorage.setItem("stayloraBenefited",benefited);document.getElementById("visitorCount").textContent=visitors.toLocaleString();document.getElementById("benefitCount").textContent=benefited.toLocaleString()}
+    function renderChart(){const values=[44,68,52,82,66,96,74],labels=lang==="ar"?["س","ح","ن","ث","ر","خ","ج"]:["S","M","T","W","T","F","S"];document.getElementById("chart").innerHTML=values.map((v,i)=>`<div class="bar-wrap"><div class="bar" style="height:${v}%"></div><span>${labels[i]}</span></div>`).join("")}
+    updateStats();renderChart();renderWardrobe();
+    let installPromptEvent=null;
+    const installAppBtn=document.getElementById("installAppBtn");
+    const isIosDevice=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    if(isIosDevice&&!window.navigator.standalone)installAppBtn.hidden=false;
+    window.addEventListener("beforeinstallprompt",event=>{
+      event.preventDefault();
+      installPromptEvent=event;
+      installAppBtn.hidden=false;
+    });
+    installAppBtn.addEventListener("click",async()=>{
+      if(!installPromptEvent){
+        showToast(isIosDevice
+          ?(lang==="ar"?"من قائمة المشاركة اختاري «إضافة إلى الشاشة الرئيسية»":"Use Share, then choose “Add to Home Screen”")
+          :(lang==="ar"?"استخدمي قائمة المتصفح واختاري تثبيت التطبيق":"Use your browser menu and choose Install app"));
+        return;
+      }
+      installPromptEvent.prompt();
+      await installPromptEvent.userChoice;
+      installPromptEvent=null;
+      installAppBtn.hidden=true;
+    });
+    window.addEventListener("appinstalled",()=>{
+      installAppBtn.hidden=true;
+      showToast(lang==="ar"?"تم تثبيت Staylora":"Staylora was installed");
+    });
+    if("serviceWorker" in navigator&&location.protocol!=="file:"){
+      window.addEventListener("load",()=>{
+        navigator.serviceWorker.register("./service-worker.js").catch(error=>{
+          console.error("Staylora offline support could not be enabled:",error);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

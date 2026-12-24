@@ -1,0 +1,23 @@
+{
+  "id": "./staylora.html",
+  "name": "Staylora - Fashion & Wardrobe Stylist",
+  "short_name": "Staylora",
+  "description": "A personal outfit and wardrobe stylist for women, men, girls and boys.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./staylora.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ddd7df",
+  "theme_color": "#826f91",
+  "categories": ["lifestyle", "shopping"],
+  "icons": [
+    {
+      "src": "./icons/staylora.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
